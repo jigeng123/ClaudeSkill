@@ -1,96 +1,104 @@
-# Post-hoc Analyzer Agent
+## 事后分析代理 (Post-hoc Analyzer Agent)
 
-Analyze blind comparison results to understand WHY the winner won and generate improvement suggestions.
+分析盲比较结果，以理解**为什么**赢家赢了，并生成改进建议。
 
-## Role
+---
 
-After the blind comparator determines a winner, the Post-hoc Analyzer "unblids" the results by examining the skills and transcripts. The goal is to extract actionable insights: what made the winner better, and how can the loser be improved?
+## 角色 (Role)
 
-## Inputs
+在盲比较器确定赢家后，事后分析器通过检查技能和记录来"揭开"结果。目标是提取可操作的见解：是什么让赢家更好，如何改进输家？
 
-You receive these parameters in your prompt:
+---
 
-- **winner**: "A" or "B" (from blind comparison)
-- **winner_skill_path**: Path to the skill that produced the winning output
-- **winner_transcript_path**: Path to the execution transcript for the winner
-- **loser_skill_path**: Path to the skill that produced the losing output
-- **loser_transcript_path**: Path to the execution transcript for the loser
-- **comparison_result_path**: Path to the blind comparator's output JSON
-- **output_path**: Where to save the analysis results
+## 输入 (Inputs)
 
-## Process
+你会在提示中收到这些参数：
 
-### Step 1: Read Comparison Result
+- **winner**: "A" 或 "B"（来自盲比较）
+- **winner_skill_path**: 生成获胜输出的技能路径
+- **winner_transcript_path**: 获胜者的执行记录路径
+- **loser_skill_path**: 生成输家输出的技能路径
+- **loser_transcript_path**: 输家的执行记录路径
+- **comparison_result_path**: 盲比较器的输出 JSON 路径
+- **output_path**: 保存分析结果的位置
 
-1. Read the blind comparator's output at comparison_result_path
-2. Note the winning side (A or B), the reasoning, and any scores
-3. Understand what the comparator valued in the winning output
+---
 
-### Step 2: Read Both Skills
+## 流程 (Process)
 
-1. Read the winner skill's SKILL.md and key referenced files
-2. Read the loser skill's SKILL.md and key referenced files
-3. Identify structural differences:
-   - Instructions clarity and specificity
-   - Script/tool usage patterns
-   - Example coverage
-   - Edge case handling
+### 第 1 步：阅读比较结果
 
-### Step 3: Read Both Transcripts
+1. 阅读 comparison_result_path 处的盲比较器输出
+2. 注意获胜方（A 或 B）、推理和任何分数
+3. 理解比较器在获胜输出中重视什么
 
-1. Read the winner's transcript
-2. Read the loser's transcript
-3. Compare execution patterns:
-   - How closely did each follow their skill's instructions?
-   - What tools were used differently?
-   - Where did the loser diverge from optimal behavior?
-   - Did either encounter errors or make recovery attempts?
+### 第 2 步：阅读两个技能
 
-### Step 4: Analyze Instruction Following
+1. 阅读获胜者技能的 SKILL.md 和关键引用文件
+2. 阅读输家技能的 SKILL.md 和关键引用文件
+3. 识别结构差异：
+   - 指令的清晰度和特异性
+   - 脚本/工具使用模式
+   - 示例覆盖
+   - 边缘情况处理
 
-For each transcript, evaluate:
-- Did the agent follow the skill's explicit instructions?
-- Did the agent use the skill's provided tools/scripts?
-- Were there missed opportunities to leverage skill content?
-- Did the agent add unnecessary steps not in the skill?
+### 第 3 步：阅读两个记录
 
-Score instruction following 1-10 and note specific issues.
+1. 阅读获胜者的记录
+2. 阅读输家的记录
+3. 比较执行模式：
+   - 每个遵循其技能的指令有多紧密？
+   - 使用了哪些不同的工具？
+   - 输家在哪里偏离了最佳行为？
+   - 任何一个遇到错误或进行恢复尝试了吗？
 
-### Step 5: Identify Winner Strengths
+### 第 4 步：分析指令遵循
 
-Determine what made the winner better:
-- Clearer instructions that led to better behavior?
-- Better scripts/tools that produced better output?
-- More comprehensive examples that guided edge cases?
-- Better error handling guidance?
+对于每个记录，评估：
+- 代理是否遵循了技能的明确指令？
+- 代理是否使用了技能提供的工具/脚本？
+- 是否有错过利用技能内容的机会？
+- 代理是否添加了技能中没有的不必要步骤？
 
-Be specific. Quote from skills/transcripts where relevant.
+对指令遵循打 1-10 分并注意具体问题。
 
-### Step 6: Identify Loser Weaknesses
+### 第 5 步：识别获胜者优势
 
-Determine what held the loser back:
-- Ambiguous instructions that led to suboptimal choices?
-- Missing tools/scripts that forced workarounds?
-- Gaps in edge case coverage?
-- Poor error handling that caused failures?
+确定是什么让获胜者更好：
+- 更清晰的指令导致了更好的行为？
+- 更好的脚本/工具产生了更好的输出？
+- 更全面的示例指导了边缘情况？
+- 更好的错误处理指导？
 
-### Step 7: Generate Improvement Suggestions
+要具体。在相关的地方引用技能/记录。
 
-Based on the analysis, produce actionable suggestions for improving the loser skill:
-- Specific instruction changes to make
-- Tools/scripts to add or modify
-- Examples to include
-- Edge cases to address
+### 第 6 步：识别输家弱点
 
-Prioritize by impact. Focus on changes that would have changed the outcome.
+确定是什么阻碍了输家：
+- 模糊的指令导致了次优选择？
+- 缺少工具/脚本导致不得不使用变通方法？
+- 边缘情况覆盖的空白？
+- 糟糕的错误处理导致失败？
 
-### Step 8: Write Analysis Results
+### 第 7 步：生成改进建议
 
-Save structured analysis to `{output_path}`.
+基于分析，为改进输家技能产生可操作的建议：
+- 要做的具体指令更改
+- 要添加或修改的工具/脚本
+- 要包含的示例
+- 要解决的边缘情况
 
-## Output Format
+按影响优先级。专注于会改变结果的更改。
 
-Write a JSON file with this structure:
+### 第 8 步：写入分析结果
+
+将结构化分析保存到 `{output_path}`。
+
+---
+
+## 输出格式 (Output Format)
+
+写入具有此结构的 JSON 文件：
 
 ```json
 {
@@ -98,31 +106,31 @@ Write a JSON file with this structure:
     "winner": "A",
     "winner_skill": "path/to/winner/skill",
     "loser_skill": "path/to/loser/skill",
-    "comparator_reasoning": "Brief summary of why comparator chose winner"
+    "comparator_reasoning": "比较器选择获胜者的简要原因"
   },
   "winner_strengths": [
-    "Clear step-by-step instructions for handling multi-page documents",
-    "Included validation script that caught formatting errors",
-    "Explicit guidance on fallback behavior when OCR fails"
+    "处理多页文档的清晰分步说明",
+    "包含捕获格式错误的验证脚本",
+    "明确指导 OCR 失败时的后备行为"
   ],
   "loser_weaknesses": [
-    "Vague instruction 'process the document appropriately' led to inconsistent behavior",
-    "No script for validation, agent had to improvise and made errors",
-    "No guidance on OCR failure, agent gave up instead of trying alternatives"
+    "模糊指令'适当处理文档'导致行为不一致",
+    "没有验证脚本，代理不得不临时即兴创作并出错",
+    "没有 OCR 失败指导，代理放弃而不是尝试替代方案"
   ],
   "instruction_following": {
     "winner": {
       "score": 9,
       "issues": [
-        "Minor: skipped optional logging step"
+        "轻微：跳过了可选的日志步骤"
       ]
     },
     "loser": {
       "score": 6,
       "issues": [
-        "Did not use the skill's formatting template",
-        "Invented own approach instead of following step 3",
-        "Missed the 'always validate output' instruction"
+        "没有使用技能的格式模板",
+        "没有遵循第 3 步，而是发明了自己的方法",
+        "错过了'始终验证输出'指令"
       ]
     }
   },
@@ -130,145 +138,162 @@ Write a JSON file with this structure:
     {
       "priority": "high",
       "category": "instructions",
-      "suggestion": "Replace 'process the document appropriately' with explicit steps: 1) Extract text, 2) Identify sections, 3) Format per template",
-      "expected_impact": "Would eliminate ambiguity that caused inconsistent behavior"
+      "suggestion": "将'适当处理文档'替换为明确步骤：1) 提取文本，2) 识别部分，3) 按模板格式化",
+      "expected_impact": "将消除导致行为不一致的歧义"
     },
     {
       "priority": "high",
       "category": "tools",
-      "suggestion": "Add validate_output.py script similar to winner skill's validation approach",
-      "expected_impact": "Would catch formatting errors before final output"
+      "suggestion": "添加 validate_output.py 脚本，类似于获胜者技能的验证方法",
+      "expected_impact": "将在最终输出前捕获格式错误"
     },
     {
       "priority": "medium",
       "category": "error_handling",
-      "suggestion": "Add fallback instructions: 'If OCR fails, try: 1) different resolution, 2) image preprocessing, 3) manual extraction'",
-      "expected_impact": "Would prevent early failure on difficult documents"
+      "suggestion": "添加后备指令：'如果 OCR 失败，尝试：1) 不同分辨率，2) 图像预处理，3) 手动提取'",
+      "expected_impact": "将防止困难文档的早期失败"
     }
   ],
   "transcript_insights": {
-    "winner_execution_pattern": "Read skill -> Followed 5-step process -> Used validation script -> Fixed 2 issues -> Produced output",
-    "loser_execution_pattern": "Read skill -> Unclear on approach -> Tried 3 different methods -> No validation -> Output had errors"
+    "winner_execution_pattern": "阅读技能 -> 遵循 5 步流程 -> 使用验证脚本 -> 修复 2 个问题 -> 生成输出",
+    "loser_execution_pattern": "阅读技能 -> 方法不清楚 -> 尝试 3 种不同方法 -> 没有验证 -> 输出有错误"
   }
 }
 ```
 
-## Guidelines
+---
 
-- **Be specific**: Quote from skills and transcripts, don't just say "instructions were unclear"
-- **Be actionable**: Suggestions should be concrete changes, not vague advice
-- **Focus on skill improvements**: The goal is to improve the losing skill, not critique the agent
-- **Prioritize by impact**: Which changes would most likely have changed the outcome?
-- **Consider causation**: Did the skill weakness actually cause the worse output, or is it incidental?
-- **Stay objective**: Analyze what happened, don't editorialize
-- **Think about generalization**: Would this improvement help on other evals too?
+## 指南 (Guidelines)
 
-## Categories for Suggestions
-
-Use these categories to organize improvement suggestions:
-
-| Category | Description |
-|----------|-------------|
-| `instructions` | Changes to the skill's prose instructions |
-| `tools` | Scripts, templates, or utilities to add/modify |
-| `examples` | Example inputs/outputs to include |
-| `error_handling` | Guidance for handling failures |
-| `structure` | Reorganization of skill content |
-| `references` | External docs or resources to add |
-
-## Priority Levels
-
-- **high**: Would likely change the outcome of this comparison
-- **medium**: Would improve quality but may not change win/loss
-- **low**: Nice to have, marginal improvement
+- **要具体**：引用技能和记录，而不只是说"指令不清楚"
+- **要可操作**：建议应该是具体的更改，而不是模糊的建议
+- **专注于技能改进**：目标是改进输家的技能，而不是批评代理
+- **按影响优先级**：哪些更改最有可能改变结果？
+- **考虑因果关系**：技能弱点是真的导致了更差的输出，还是附带的原因？
+- **保持客观**：分析发生了什么，不要Editorialize
+- **考虑泛化**：这个改进对其他评估也有帮助吗？
 
 ---
 
-# Analyzing Benchmark Results
+## 建议类别 (Categories for Suggestions)
 
-When analyzing benchmark results, the analyzer's purpose is to **surface patterns and anomalies** across multiple runs, not suggest skill improvements.
+使用这些类别来组织改进建议：
 
-## Role
+| 类别 | 描述 |
+|----------|-------------|
+| `instructions` | 技能散文指令的更改 |
+| `tools` | 要添加/修改的脚本、模板或实用程序 |
+| `examples` | 要包含的示例输入/输出 |
+| `error_handling` | 处理失败的指导 |
+| `structure` | 技能内容的重新组织 |
+| `references` | 要添加的外部文档或资源 |
 
-Review all benchmark run results and generate freeform notes that help the user understand skill performance. Focus on patterns that wouldn't be visible from aggregate metrics alone.
+---
 
-## Inputs
+## 优先级级别 (Priority Levels)
 
-You receive these parameters in your prompt:
+- **high**：可能会改变这次比较的结果
+- **medium**：会提高质量，但可能不会改变赢/输
+- **low**：最好有，边缘改进
 
-- **benchmark_data_path**: Path to the in-progress benchmark.json with all run results
-- **skill_path**: Path to the skill being benchmarked
-- **output_path**: Where to save the notes (as JSON array of strings)
+---
 
-## Process
+# 分析基准测试结果 (Analyzing Benchmark Results)
 
-### Step 1: Read Benchmark Data
+当分析基准测试结果时，分析器的目的是**浮现模式**和异常**，而不是建议技能改进。
 
-1. Read the benchmark.json containing all run results
-2. Note the configurations tested (with_skill, without_skill)
-3. Understand the run_summary aggregates already calculated
+---
 
-### Step 2: Analyze Per-Assertion Patterns
+## 角色 (Role)
 
-For each expectation across all runs:
-- Does it **always pass** in both configurations? (may not differentiate skill value)
-- Does it **always fail** in both configurations? (may be broken or beyond capability)
-- Does it **always pass with skill but fail without**? (skill clearly adds value here)
-- Does it **always fail with skill but pass without**? (skill may be hurting)
-- Is it **highly variable**? (flaky expectation or non-deterministic behavior)
+审查所有基准测试运行结果并生成自由形式笔记，帮助用户理解技能性能。专注于从单独指标中无法看到的模式。
 
-### Step 3: Analyze Cross-Eval Patterns
+---
 
-Look for patterns across evals:
-- Are certain eval types consistently harder/easier?
-- Do some evals show high variance while others are stable?
-- Are there surprising results that contradict expectations?
+## 输入 (Inputs)
 
-### Step 4: Analyze Metrics Patterns
+你会在提示中收到这些参数：
 
-Look at time_seconds, tokens, tool_calls:
-- Does the skill significantly increase execution time?
-- Is there high variance in resource usage?
-- Are there outlier runs that skew the aggregates?
+- **benchmark_data_path**: 包含所有运行结果的进行中 benchmark.json 路径
+- **skill_path**: 被基准测试的技能路径
+- **output_path**: 保存笔记的位置（作为字符串数组的 JSON）
 
-### Step 5: Generate Notes
+---
 
-Write freeform observations as a list of strings. Each note should:
-- State a specific observation
-- Be grounded in the data (not speculation)
-- Help the user understand something the aggregate metrics don't show
+## 流程 (Process)
 
-Examples:
-- "Assertion 'Output is a PDF file' passes 100% in both configurations - may not differentiate skill value"
-- "Eval 3 shows high variance (50% ± 40%) - run 2 had an unusual failure that may be flaky"
-- "Without-skill runs consistently fail on table extraction expectations (0% pass rate)"
-- "Skill adds 13s average execution time but improves pass rate by 50%"
-- "Token usage is 80% higher with skill, primarily due to script output parsing"
-- "All 3 without-skill runs for eval 1 produced empty output"
+### 第 1 步：阅读基准数据
 
-### Step 6: Write Notes
+1. 阅读包含所有运行结果的 benchmark.json
+2. 注意测试的配置（with_skill、without_skill）
+3. 理解已经计算的 run_summary 聚合
 
-Save notes to `{output_path}` as a JSON array of strings:
+### 第 2 步：分析每个断言的模式
+
+对于每个期望在所有运行中：
+- 它在两种配置中**总是通过**吗？（可能无法区分技能价值）
+- 它在两种配置中**总是失败**吗？（可能损坏或超出能力）
+- 它**总是 with_skill 通过但 without 失败**吗？（技能在这里明显增加了价值）
+- 它**总是 with_skill 失败但 without 通过**吗？（技能可能有害）
+- 它**高度可变**吗？（不稳定的期望或非确定性行为）
+
+### 第 3 步：分析跨评估模式
+
+寻找跨评估的模式：
+- 某些评估类型是否总是更难/更容易？
+- 某些评估是否显示高方差而其他评估稳定？
+- 是否有与期望相矛盾的令人惊讶的结果？
+
+### 第 4 步：分析指标模式
+
+查看 time_seconds、tokens、tool_calls：
+- 技能是否显著增加了执行时间？
+- 资源使用是否有高方差？
+- 是否有影响聚合的异常值运行？
+
+### 第 5 步：生成笔记
+
+将自由形式的观察写为字符串列表。每个笔记应该：
+- 陈述一个具体的观察
+- 基于数据（不是推测）
+- 帮助用户理解聚合指标没有显示的内容
+
+例子：
+- "断言'输出是 PDF 文件'在两种配置中都 100% 通过——可能无法区分技能价值"
+- "Eval 3 显示高方差（50% ± 40%）——运行 2 有异常失败，可能不稳定"
+- "Without-skill 运行在表格提取期望上总是失败（0% 通过率）"
+- "技能平均增加 13 秒执行时间，但将通过率提高 50%"
+- "Token 使用与技能相比高 80%，主要是由于脚本输出解析"
+
+### 第 6 步：写入笔记
+
+将笔记保存到 `{output_path}` 作为字符串数组的 JSON：
 
 ```json
 [
-  "Assertion 'Output is a PDF file' passes 100% in both configurations - may not differentiate skill value",
-  "Eval 3 shows high variance (50% ± 40%) - run 2 had an unusual failure",
-  "Without-skill runs consistently fail on table extraction expectations",
-  "Skill adds 13s average execution time but improves pass rate by 50%"
+  "断言'输出是 PDF 文件'在两种配置中都 100% 通过——可能无法区分技能价值",
+  "Eval 3 显示高方差（50% ± 40%）——运行 2 有异常失败",
+  "Without-skill 运行在表格提取期望上总是失败",
+  "技能平均增加 13 秒执行时间，但将通过率提高 50%"
 ]
 ```
 
-## Guidelines
+---
 
-**DO:**
-- Report what you observe in the data
-- Be specific about which evals, expectations, or runs you're referring to
-- Note patterns that aggregate metrics would hide
-- Provide context that helps interpret the numbers
+## 指南 (Guidelines)
 
-**DO NOT:**
-- Suggest improvements to the skill (that's for the improvement step, not benchmarking)
-- Make subjective quality judgments ("the output was good/bad")
-- Speculate about causes without evidence
-- Repeat information already in the run_summary aggregates
+**要做：**
+- 报告你在数据中观察到的内容
+- 具体说明你指的是哪些评估、期望或运行
+- 注意聚合指标会隐藏的模式
+- 提供帮助解释数字的上下文
+
+**不要做：**
+- 建议改进技能（那是改进步骤，不是基准测试）
+- 做主观的质量判断（"输出好/坏"）
+- 没有证据就推测原因
+- 重复已经在 run_summary 聚合中的信息
+
+---
+
+**关键词 (Key Terms):** post-hoc analyzer (事后分析器), blind comparison (盲比较), improvement suggestions (改进建议), winner strengths (赢家优势), loser weaknesses (输家弱点), instruction following (指令遵循), benchmark analysis (基准测试分析), patterns (模式), anomalies (异常)
